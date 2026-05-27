@@ -1,0 +1,81 @@
+<html>
+	<head>
+		<title> Time Converter App 1 </title>
+		<style>
+
+			*{ font-size:40px; text-align:center;}
+			body {background-color:azure;}
+			input[type=radio] {width:1.5%; height:0.6em; margin-left:40px;}
+		</style>
+
+	</head>
+	<body>
+		<h1>Time Converter App </h1>
+		<form onsubmit="convert(event)">
+		<input type="number"  id="id_time"
+		placeholder="Enter Time" />
+		<br/><br/>
+		<input type="radio"    name="c"
+		value="hr2min" id="id_hr2min" checked=true/> Hr 2 Min
+		<input type="radio" name="c"
+		value="min2hr" id+"id_min2hr"/> Min 2 Hr
+		<br/><br/>
+		<input type="submit"    value="Convert" />
+	</form>
+	<h2 id="id_msg"></h2> 
+
+	<script>
+		function convert(event)
+		{
+			event.preventDefault();
+			let time = document.getElementById("id_time");
+			let hr2min = document.getElementById("id_hr2min");
+			let min2hr = document.getElementById("id_min2hr");
+			let msg = document.getElementById("id_msg");
+
+			if (time.value === "")
+			{
+				alert("Please enter time");
+				msg.textContent = "";
+				time.focus();
+				return;
+			}
+
+
+		let t = parseInt(time.value);
+		if(t<=0)
+		{
+			alert("Please enter time which is >=0");
+			msg.textContent = "";
+			time.focus();
+			return;
+		}
+
+		if (hr2min.checked)
+		{
+			let res = t * 60;
+			res = res.toFixed(2);
+			let ans = t + " hr = " + res + " mins ";
+			msg.textContent = ans;
+		}
+
+		else 
+		{
+			let res = t/60;
+			res = res.toFixed(2);
+			let ans = t + "min = " + res + "hrs";
+			msg.textContent = ans;
+		}
+
+	}
+
+
+	</script>
+
+
+	</body>
+
+
+
+
+</html>
